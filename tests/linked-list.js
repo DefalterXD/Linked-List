@@ -65,4 +65,14 @@ export class LinkedList {
         return counter;
     }
 
+    head() {
+        let currNode = this.Head;
+
+        if (currNode === undefined) {
+            return undefined;
+        }
+
+        return currNode.value;
+    }
+
 }
