@@ -327,3 +327,83 @@ describe('Return out of range thrown error', () => {
 
 });
 
+describe('Remove value at the specific index in the list', () => {
+
+    const list1 = new LinkedList();
+
+    list1.append("1");
+    list1.append("2");
+    list1.append("3");
+
+    const list2 = new LinkedList();
+
+    list2.append("1");
+    list2.append("2");
+    list2.append("3");
+
+    const list3 = new LinkedList();
+
+    list3.append("1");
+    list3.append("2");
+    list3.append("3");
+
+    const list4 = new LinkedList();
+
+    list4.append("1");
+    list4.append("2");
+    list4.append("3");
+    list4.append("4");
+
+    const list5 = new LinkedList();
+
+    list5.append("1");
+    list5.append("2");
+    list5.append("3");
+    list5.append("4");
+
+    const list6 = new LinkedList();
+
+    list6.append("1");
+
+    const list7 = new LinkedList();
+
+    test('Return values after removed specific node at the start in the list', () => {
+        list1.removeAt(0);
+        expect(list1.toString()).toBe('( 2 ) -> ( 3 ) -> null');
+    });
+
+    test('Return values after removed specific node in the middle of the list', () => {
+        list2.removeAt(1);
+        expect(list2.toString()).toBe('( 1 ) -> ( 3 ) -> null');
+    });
+
+    test('Return values after removed specific node in the end of the list', () => {
+        list3.removeAt(2);
+        expect(list3.toString()).toBe('( 1 ) -> ( 2 ) -> null');
+    });
+
+    test('Return values after removed specific node in the middle of the four items list', () => {
+        list4.removeAt(2);
+        expect(list4.toString()).toBe('( 1 ) -> ( 2 ) -> ( 4 ) -> null');
+    });
+
+    test('Return RangeError if index out of range', () => {
+        expect(() => list5.removeAt(4)).toThrow(RangeError);
+        expect(() => list5.removeAt(5)).toThrow(RangeError);
+        expect(() => list5.removeAt(-1)).toThrow(RangeError);
+    });
+
+    test('Return unchanged list after invoked removeAt method', () => {
+        expect(list5.toString()).toBe('( 1 ) -> ( 2 ) -> ( 3 ) -> ( 4 ) -> null');
+    });
+
+    test('Return undefined if removed list with one item', () => {
+        list6.removeAt(0);
+        expect(list6.toString()).toBe(undefined);
+    });
+
+     test('No mutations on an empty list after removeAt', () => {
+        expect(() => list7.removeAt(0)).toThrow(RangeError);
+        expect(list7.toString()).toBe(undefined);
+    });
+});
