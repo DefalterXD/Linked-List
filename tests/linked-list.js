@@ -49,4 +49,20 @@ export class LinkedList {
         return fullString.join(' -> ');
     }
 
+    size() {
+        let counter = 1;
+        let currNode = this.Head;
+
+        if (currNode === undefined) {
+            return 0;
+        }
+
+        while (currNode.nextNode !== null) {
+            counter++;
+            currNode = currNode.nextNode;
+        }
+
+        return counter;
+    }
+
 }
