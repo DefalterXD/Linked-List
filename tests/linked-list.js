@@ -75,4 +75,18 @@ export class LinkedList {
         return currNode.value;
     }
 
+    tail() {
+        let currNode = this.Head;
+
+        if (currNode === undefined) {
+            return undefined;
+        }
+
+        while (currNode.nextNode !== null) {
+            currNode = currNode.nextNode;
+        }
+
+        return currNode.value;
+    }
+
 }
