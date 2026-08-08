@@ -122,3 +122,42 @@ describe('Get the tail value of the linked list', () => {
     });
 });
 
+describe('Get the value of the given index', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+    test('Return the value of the given index 3', () => {
+        expect(list.at(3)).toBe('hamster');
+    });
+    test('Return the value of the given index 0', () => {
+        expect(list.at(0)).toBe('dog');
+    });
+    test('Return the value of the given index 1', () => {
+        expect(list.at(1)).toBe('cat');
+    });
+    test('Return the value of the given index 5', () => {
+        expect(list.at(5)).toBe('turtle');
+    });
+});
+
+describe('Get the value of the given index which out of bounds', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+    test('Return the value of undefined if the index is not found', () => {
+        expect(list.at(11)).toBe(undefined);
+    });
+});
+
