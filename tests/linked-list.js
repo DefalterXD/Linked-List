@@ -130,4 +130,16 @@ export class LinkedList {
 
     }
 
+    contains(value) {
+        let currNode = this.Head;
+
+        while (currNode.nextNode !== null) {
+            if (currNode.value === value) return true;
+            currNode = currNode.nextNode;
+        }
+        if (currNode.value === value) return true;
+
+        return false;
+    }
+
 }
