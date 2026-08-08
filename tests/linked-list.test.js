@@ -195,3 +195,27 @@ describe('Pop the tail value of the linked list', () => {
     });
 });
 
+describe('Contains the value in the list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+
+    test('Return true when the value is contained', () => {
+        expect(list.contains('turtle')).toBe(true);
+        expect(list.contains('cat')).toBe(true);
+        expect(list.contains('hamster')).toBe(true);
+    });
+
+    test('Return false when the value is not contained', () => {
+        expect(list.contains('owl')).toBe(false);
+        expect(list.contains('bat')).toBe(false);
+        expect(list.contains('tiger')).toBe(false);
+    });
+});
+
