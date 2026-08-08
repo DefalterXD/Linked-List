@@ -204,4 +204,25 @@ export class LinkedList {
         }
     }
 
+    removeAt(index) {
+        let currNode = this.Head;
+        if (index < 0 || index >= this.size()) throw new RangeError;
+
+        if (index === 0) {
+            if (currNode !== null) {
+                currNode = currNode.nextNode;
+                this.Head = currNode;
+            }    
+            return;
+        }
+
+        while (--index) {
+            if (currNode.nextNode !== null) {
+                currNode = currNode.nextNode;
+            }
+        }
+
+        currNode.nextNode = currNode.nextNode.nextNode;
+
+    }
 }
