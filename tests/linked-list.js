@@ -103,4 +103,31 @@ export class LinkedList {
 
     }
 
+    pop() {
+        let index = this.size() - 1;
+        let value = null;
+        let currNode = this.Head;
+
+        if (currNode === undefined) {
+            return undefined;
+        }
+
+        if (index === 0) {
+            value = currNode.value;
+            this.Head = null;
+            return value;
+        }
+
+        while (--index) {
+            currNode = currNode.nextNode;
+        }
+
+        value = currNode.nextNode.value;
+
+        currNode.nextNode = null;
+
+        return value;
+
+    }
+
 }
