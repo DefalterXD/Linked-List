@@ -219,3 +219,27 @@ describe('Contains the value in the list', () => {
     });
 });
 
+describe('Find index of the contained value in the list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("hamster");
+    list.append("turtle");
+
+    test('Return index when the value is contained', () => {
+        expect(list.findIndex('turtle')).toBe(6);
+        expect(list.findIndex('cat')).toBe(1);
+        expect(list.findIndex('hamster')).toBe(3);
+    });
+
+    test('Return index when the value is not contained', () => {
+        expect(list.findIndex('owl')).toBe(-1);
+        expect(list.findIndex('bat')).toBe(-1);
+        expect(list.findIndex('tiger')).toBe(-1);
+    });
+});
+
