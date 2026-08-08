@@ -243,3 +243,87 @@ describe('Find index of the contained value in the list', () => {
     });
 });
 
+describe('Insert values at the specific index', () => {
+
+    const list1 = new LinkedList();
+
+    list1.append("1");
+    list1.append("2");
+    list1.append("3");
+
+    const list2 = new LinkedList();
+
+    list2.append("1");
+    list2.append("2");
+    list2.append("3");
+
+    const list3 = new LinkedList();
+
+    list3.append("1");
+    list3.append("2");
+    list3.append("3");
+
+    test('Return values with inserted new ones at the specific index 1', () => {
+        list1.insertAt(1, 10, 11);
+        expect(list1.toString()).toBe('( 1 ) -> ( 10 ) -> ( 11 ) -> ( 2 ) -> ( 3 ) -> null')
+    });
+
+    test('Return values with inserted new ones at the specific index 2', () => {
+        list1.insertAt(2, 10, 11, 13, 14, 15);
+        expect(list1.toString()).toBe('( 1 ) -> ( 10 ) -> ( 10 ) -> ( 11 ) -> ( 13 ) -> ( 14 ) -> ( 15 ) -> ( 11 ) -> ( 2 ) -> ( 3 ) -> null')
+    });
+
+    test('Return values with inserted new ones at the specific index 0', () => {
+        list2.insertAt(0, 10, 11);
+        expect(list2.toString()).toBe('( 10 ) -> ( 11 ) -> ( 1 ) -> ( 2 ) -> ( 3 ) -> null')
+    });
+
+    test('Return values with inserted new ones at the specific index 0', () => {
+        list3.insertAt(0, 10, 11, 13, 15);
+        expect(list3.toString()).toBe('( 10 ) -> ( 11 ) -> ( 13 ) -> ( 15 ) -> ( 1 ) -> ( 2 ) -> ( 3 ) -> null')
+    });
+
+    test('Return values with inserted new ones at the specific index 6', () => {
+        list3.insertAt(6, 10, 11, 13, 15);
+        expect(list3.toString()).toBe('( 10 ) -> ( 11 ) -> ( 13 ) -> ( 15 ) -> ( 1 ) -> ( 2 ) -> ( 10 ) -> ( 11 ) -> ( 13 ) -> ( 15 ) -> ( 3 ) -> null')
+    });
+
+});
+
+describe('Insert values at the specific index in empty list', () => {
+    const list = new LinkedList();
+
+    test('Return RangeError when tried to insert into non-existence index in the list', () => {
+        expect(() => list.insertAt(1, 10, 11)).toThrow(RangeError);
+    });
+
+    test('Return undefined on empty list after throw of insertAt', () => {
+        expect(list.toString()).toBe(undefined);
+    });
+
+    test('Insert values into empty list', () => {
+        list.insertAt(0, 10, 11)
+        expect(list.toString()).toBe('( 10 ) -> ( 11 ) -> null');
+    });
+
+    test('Insert values into list', () => {
+        list.insertAt(1, 12, 13)
+        expect(list.toString()).toBe('( 10 ) -> ( 12 ) -> ( 13 ) -> ( 11 ) -> null');
+    });
+
+});
+
+describe('Return out of range thrown error', () => {
+    const list = new LinkedList();
+
+    list.append("1");
+    list.append("2");
+    list.append("3");
+
+    test('Return rangeError when tried to insert into non-existence index in the list', () => {
+        expect(() => list.insertAt(15, 10, 11)).toThrow(RangeError);
+        expect(() => list.insertAt(-1, 10, 11)).toThrow(RangeError);
+    });
+
+});
+
