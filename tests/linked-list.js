@@ -89,4 +89,18 @@ export class LinkedList {
         return currNode.value;
     }
 
+    at(index) {
+        let counter = 0;
+        let currNode = this.Head;
+
+        while (currNode.nextNode !== null) {
+            if (counter === index) return currNode.value;
+            counter++;
+            currNode = currNode.nextNode;
+        }
+
+        if (counter === index) return currNode.value;
+
+    }
+
 }
