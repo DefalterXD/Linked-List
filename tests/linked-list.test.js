@@ -23,3 +23,31 @@ describe('Linked list appended values to see', () => {
     });
 });
 
+describe('Prepend method with the empty list', () => {
+    const list = new LinkedList();
+
+    list.prepend("cow");
+
+    test('Return all the values from the list with prepend method with one value', () => {
+        expect(list.toString()).toBe('( cow ) -> null');
+    });
+});
+
+
+describe('Prepend method with the populated list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+    list.prepend("cow");
+
+    test('Return all the values from the list with prepend method', () => {
+        expect(list.toString()).toBe('( cow ) -> ( dog ) -> ( cat ) -> ( parrot ) -> ( hamster ) -> ( snake ) -> ( turtle ) -> null');
+    });
+});
+
