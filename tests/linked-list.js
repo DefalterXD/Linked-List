@@ -155,4 +155,53 @@ export class LinkedList {
         return -1;
     }
 
+    insertAt(index, ...values) {
+        let currNode = this.Head;
+        let count = 0;
+
+        if (index < 0 || index > this.size()) throw new RangeError;
+
+        let copyListOfValues = {};
+        values.forEach((value, index) => {
+            const newNode = new Node(value);
+            if (index === 0) {
+                copyListOfValues = newNode;
+            } else {
+                let traverseList = copyListOfValues;
+                while (traverseList.nextNode !== null) {
+                    traverseList = traverseList.nextNode;
+                }
+                traverseList.nextNode = newNode;
+            }
+        });
+
+        if (index === 0) {
+            let traverseList = copyListOfValues;
+            while (traverseList.nextNode !== null) {
+                traverseList = traverseList.nextNode;
+            }
+            if (this.Head === undefined) {
+                this.Head = copyListOfValues;
+            } else {
+                traverseList.nextNode = this.Head;
+                this.Head = copyListOfValues;
+            }
+            return;
+        }
+
+        while (currNode.nextNode !== null) {
+            count++;
+            if (index === count) {
+                let traverseList = copyListOfValues;
+                while (traverseList.nextNode !== null) {
+                    traverseList = traverseList.nextNode;
+                }
+                traverseList.nextNode = currNode.nextNode;
+                currNode.nextNode = copyListOfValues;
+                break;
+            }
+            currNode = currNode.nextNode;
+        }
+    }
+
 }
