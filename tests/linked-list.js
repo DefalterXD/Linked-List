@@ -20,6 +20,16 @@ export class LinkedList {
         }
     }
 
+    prepend(value) {
+        const newNode = new Node(value);
+        if (this.Head === undefined) {
+            this.#currNodeRef = newNode;
+            this.Head = this.#currNodeRef;
+        } else {
+            newNode.nextNode = this.Head;
+            this.Head = newNode;
+        }
+    }
 
     toString() {
         const fullString = [];
