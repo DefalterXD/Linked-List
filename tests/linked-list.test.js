@@ -51,3 +51,28 @@ describe('Prepend method with the populated list', () => {
     });
 });
 
+describe('How many nodes in the populated list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+    list.prepend("cow");
+
+    test('Return the size of all the values from linked list', () => {
+        expect(list.size()).toBe(7);
+    });
+});
+
+describe('How many nodes in the empty list', () => {
+    const list = new LinkedList();
+
+    test('Return the size of the empty list', () => {
+        expect(list.size()).toBe(0);
+    });
+});
+
