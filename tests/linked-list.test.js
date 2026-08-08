@@ -161,3 +161,37 @@ describe('Get the value of the given index which out of bounds', () => {
     });
 });
 
+describe('Pop the tail value of the linked list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+
+    test('Return the value with the applied pop', () => {
+        expect(list.pop()).toBe('turtle');
+        expect(list.toString()).toBe('( dog ) -> ( cat ) -> ( parrot ) -> ( hamster ) -> ( snake ) -> null');
+    });
+
+    test('Return the values with the applied pop', () => {
+        expect(list.pop()).toBe('snake');
+        expect(list.pop()).toBe('hamster');
+        expect(list.toString()).toBe('( dog ) -> ( cat ) -> ( parrot ) -> null');
+    });
+
+    test('Return the values with the applied pop', () => {
+        expect(list.pop()).toBe('parrot');
+        expect(list.pop()).toBe('cat');
+        expect(list.toString()).toBe('( dog ) -> null');
+    });
+
+    test('Return the value with the applied pop and empty the list', () => {
+        expect(list.pop()).toBe('dog');
+        expect(list.toString()).toBe(undefined);
+    });
+});
+
