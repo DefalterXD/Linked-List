@@ -142,4 +142,17 @@ export class LinkedList {
         return false;
     }
 
+    findIndex(value) {
+        let currNode = this.Head;
+        let count = 0;
+        while (currNode.nextNode !== null) {
+            if (currNode.value === value) return count;
+            count++;
+            currNode = currNode.nextNode;
+        }
+        if (currNode.value === value) return count;
+
+        return -1;
+    }
+
 }
