@@ -9,12 +9,23 @@ export class LinkedList {
 
     #currNodeRef = null;
 
+    append(value) {
+        const newNode = new Node(value);
+        if (this.Head === undefined) {
+            this.#currNodeRef = newNode;
+            this.Head = this.#currNodeRef;
+        } else {
+            this.#currNodeRef.nextNode = newNode;
+            this.#currNodeRef = newNode;
+        }
+    }
+
 
     toString() {
         const fullString = [];
         let currNode = this.Head;
 
-        if (currNode === undefined) {
+        if (currNode === undefined || currNode === null) {
             return undefined;
         }
 
