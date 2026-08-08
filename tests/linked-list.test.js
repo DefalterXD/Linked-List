@@ -99,3 +99,26 @@ describe('Get the head value of the linked list', () => {
     });
 });
 
+describe('Get the tail value of the linked list', () => {
+    const list = new LinkedList();
+
+    list.append("dog");
+    list.append("cat");
+    list.append("parrot");
+    list.append("hamster");
+    list.append("snake");
+    list.append("turtle");
+
+    test('Return the tail value of the populated list', () => {
+        expect(list.tail()).toBe('turtle');
+    });
+});
+
+describe('Get the tail value of the linked list', () => {
+    const list = new LinkedList();
+
+    test('Return the tail value of the empty list', () => {
+        expect(list.tail()).toBe(undefined);
+    });
+});
+
